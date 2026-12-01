@@ -1,1 +1,85 @@
-test
+import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
+
+mainCode()
+
+async function mainCode() {
+    const plants = await fetchData()
+    afficherKPIS(plants)
+    afficherLesCartes(plants)
+
+}
+
+async function fetchData() {
+    const resp = await axios.get("plants.json")
+    const plants = resp.data.plants
+    return plants
+}
+
+function afficherLesCartes(plants){
+    const plantsContainer = document.getElementById("plants-container")
+    plantsContainer.innerHTML = ``
+
+    plants.forEach(plant => {
+        let carte = document.createElement('div')
+        carte.className = 'col-12 md:col-6 xl:col-4'
+        let box = document.createElement("div")
+        box.className = 'card h-100 shadow-sm'
+        let img = document.createElement('img')
+        img.src = `${plant.image}`
+        img.className = 'card-img-top object-fit-cover'
+        img.height = '150'
+        img.alt = `${plant.name}`
+        let body = document.createElement('div')
+        body.className = 'card-body'
+        let title = document.createElement("div")
+        title.className = 'd-flex justify-content-between'
+        let plantName = document.createElement('h6')
+        plantName.innerText = `${plant.name}`
+        let plantType = document.createElement("span")
+        plantType.className = 'badge badge-subtle theme-success'
+        plantType.innerText = `${plant.category}`
+        let scienceName = document.createElement('small')
+        scienceName.className = 'fg-secondary'
+        scienceName.innerText = `${plant.scientificName}`
+        let stats = document.createElement('div')
+        stats.className = 'd-flex justify-content-between mt-2'
+        let statsUnits = document.createElement('small')
+        statsUnits.innerHTML = `En stock<br><strong>${plant.quantity} unités</strong>`
+        let statsPrice = document.createElement('small')
+        statsPrice.className = 'text-end'
+        statsPrice.innerHTML = `Price / unit<br><strong class="fg-success">${plant.price} DH</strong>`
+        let buttons = document.createElement('div')
+        buttons.className = 'd-flex gap-2 mt-3'
+        let buttonEdit = document.createElement('button')
+        buttonEdit.className = 'btn-outline theme-secondary btn-sm flex-fill'
+        buttonEdit.textContent = '✎ Edit'
+        let buttonDelete = document.createElement('button')
+        buttonDelete.className = 'btn-subtle theme-danger btn-sm'
+        buttonDelete.textContent = 'Delete'
+        buttons.append(buttonEdit,buttonDelete)
+        stats.append(statsUnits,statsPrice)
+        title.append(plantName,plantType)
+        body.append(title,scienceName,stats,buttons)
+        box.append(img,body)
+        carte.append(box)
+        plantsContainer.append(carte)
+    })
+    
+    
+}
+
+function afficherKPIS(plants){
+    const totalPlants = document.getElementById("total-plants")
+    const totalStock = document.getElementById("total-stock")
+    const totalValue = document.getElementById("total-value")
+
+    const totalPlantsSet = new Set(plants.map(ele => ele.id))
+
+    totalPlants.innerText = `${totalPlantsSet.size} plantes uniques`
+    totalStock.innerText = `${plants.reduce((acc,ele)=>acc+ele.quantity,0)} unités`
+    totalValue.innerText = `${plants.reduce((acc,ele)=>acc+(ele.quantity*ele.price),0).toLocaleString()} DH`
+
+}
+
+
+
