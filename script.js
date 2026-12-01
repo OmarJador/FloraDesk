@@ -6,6 +6,7 @@ async function mainCode() {
     const plants = await fetchData()
     afficherKPIS(plants)
     afficherLesCartes(plants)
+    rechercherPlante(plants)
 
 }
 
@@ -82,7 +83,15 @@ function afficherKPIS(plants){
     totalStock.innerText = `${plants.reduce((acc,ele)=>acc+ele.quantity,0)} unités`
     totalValue.innerText = `${plants.reduce((acc,ele)=>acc+(ele.quantity*ele.price),0).toLocaleString()} DH`
 
-} 
+}
+
+function rechercherPlante(plants){
+    const searchBarPlants = document.getElementById("search-bar-plants")
+    searchBarPlants.addEventListener("keyup", event => {
+        const plantesRechercher = plants.filter(plant => plant.name.toLowerCase().includes(event.target.value.toLowerCase()))
+        afficherLesCartes(plantesRechercher)
+    })
+}
 
 
 
