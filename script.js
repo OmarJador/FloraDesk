@@ -7,6 +7,7 @@ async function mainCode() {
     afficherKPIS(plants)
     afficherLesCartes(plants)
     rechercherPlante(plants)
+    filtrerParCategorie(plants)
 
 }
 
@@ -38,7 +39,7 @@ function afficherLesCartes(plants){
         plantName.innerText = `${plant.name}`
         let plantType = document.createElement("span")
         plantType.className = 'badge badge-subtle theme-success'
-        plantType.innerText = `${plant.exposition}`
+        plantType.innerText = `${plant.category}`
         let scienceName = document.createElement('small')
         scienceName.className = 'fg-secondary'
         scienceName.innerText = `${plant.scientificName}`
@@ -90,6 +91,14 @@ function rechercherPlante(plants){
     searchBarPlants.addEventListener("keyup", event => {
         const plantesRechercher = plants.filter(plant => plant.name.toLowerCase().includes(event.target.value.toLowerCase()))
         afficherLesCartes(plantesRechercher)
+    })
+}
+
+function filtrerParCategorie(plants){
+    const categorySelect = document.getElementById("filtre-categorie")
+    categorySelect.addEventListener("change", event => {
+        const plantesDeCategorie = plants.filter(plant => plant.category == event.target.value)
+        if(event.target.value == 'Tous'){afficherLesCartes(plants)}else{afficherLesCartes(plantesDeCategorie)}
     })
 }
 
