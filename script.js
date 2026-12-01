@@ -8,12 +8,14 @@ async function mainCode() {
     afficherLesCartes(plants)
     rechercherPlante(plants)
     filtrerParCategorie(plants)
+    ajouterNouvellePlante(plants)
 
 }
 
 async function fetchData() {
     const resp = await axios.get("plants.json")
-    const plants = resp.data.plants
+    const data = resp.data.plants
+    const plants = [...data]
     return plants
 }
 
@@ -35,7 +37,7 @@ function afficherLesCartes(plants){
         body.className = 'card-body'
         let title = document.createElement("div")
         title.className = 'd-flex justify-content-between'
-        let plantName = document.createElement('h6')
+        let plantName = document.createElement('h4')
         plantName.innerText = `${plant.name}`
         let plantType = document.createElement("span")
         plantType.className = 'badge badge-subtle theme-success'
@@ -100,6 +102,29 @@ function filtrerParCategorie(plants){
         const plantesDeCategorie = plants.filter(plant => plant.category == event.target.value)
         if(event.target.value == 'Tous'){afficherLesCartes(plants)}else{afficherLesCartes(plantesDeCategorie)}
     })
+}
+
+function ajouterNouvellePlante(plants){
+    const formNewPlant = document.forms["ajouter-plante"]
+    var acc = 121
+    formNewPlant.addEventListener("submit", event => {
+        event.preventDefault()
+        let id = `plt-${acc}`
+        let name = event.target.ajoutNom.value
+        let scientificName = event.target.ajoutScience.value
+        let category = event.target.ajoutCategory.value
+        let exposition = event.target.ajoutExposition.value
+        let watering = event.target.ajoutArrosage.value
+        let quantity = event.target.ajoutQuantity.value
+        let price = event.target.ajoutPrix.value
+        let image = event.target.ajoutImage.value
+
+        plants.push({id,name,scientificName,category,exposition,watering,quantity,price,image})
+        acc++
+        console.log(acc)
+        console.log(plants)
+    })
+    afficherLesCartes(plants)
 }
 
 
