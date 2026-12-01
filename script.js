@@ -37,7 +37,7 @@ function afficherLesCartes(plants){
         plantName.innerText = `${plant.name}`
         let plantType = document.createElement("span")
         plantType.className = 'badge badge-subtle theme-success'
-        plantType.innerText = `${plant.category}`
+        plantType.innerText = `${plant.exposition}`
         let scienceName = document.createElement('small')
         scienceName.className = 'fg-secondary'
         scienceName.innerText = `${plant.scientificName}`
@@ -72,14 +72,17 @@ function afficherKPIS(plants){
     const totalPlants = document.getElementById("total-plants")
     const totalStock = document.getElementById("total-stock")
     const totalValue = document.getElementById("total-value")
+    const totalPlantsInventory = document.getElementById("inventaire-total-plantes")
 
     const totalPlantsSet = new Set(plants.map(ele => ele.id))
+    
 
     totalPlants.innerText = `${totalPlantsSet.size} plantes uniques`
+    totalPlantsInventory.innerText = `${totalPlantsSet.size} plantes`
     totalStock.innerText = `${plants.reduce((acc,ele)=>acc+ele.quantity,0)} unités`
     totalValue.innerText = `${plants.reduce((acc,ele)=>acc+(ele.quantity*ele.price),0).toLocaleString()} DH`
 
-}
+} 
 
 
 
