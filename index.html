@@ -131,12 +131,13 @@
                         </div>
 
                         <div class="col-6 md:col-2">
-                            <select class="form-control">
-                                <option>All categories</option>
+                            <select class="form-control" id="filtre-categorie">
+                                <option>Tous</option>
                                 <option>Plante d'intérieur</option>
                                 <option>Aromatique</option>
                                 <option>Arbre fruitier</option>
                                 <option>Succulente</option>
+                                <option>Plante ornementale</option>
                             </select>
                         </div>
 
@@ -146,6 +147,8 @@
                                 <option>Nom Z-A</option>
                                 <option>Prix croissant</option>
                                 <option>Prix décroissant</option>
+                                <option>Stock croissant</option>
+                                <option>Stock décroissant</option>
                             </select>
                         </div>
 
@@ -222,6 +225,12 @@
                 <option value="mi-ombre">Mi-ombre</option>
                 <option value="indirecte">Lumière indirecte</option>
                 <option value="ombre">Ombre</option>
+            </select>
+            <label for="ajout-arrosage" class="form-label">Arrosage *</label>
+            <select id="ajout-arrosage" class="form-control">
+                <option value="faible">Failbe</option>
+                <option value="modéré">Modéré</option>
+                <option value="fréquent">Fréquent</option>
             </select>
             <label for="quantity" class="form-label">Quantité *</label>
             <input type="number" name="quantity" id="" class="form-control" placeholder="0" min="0">
