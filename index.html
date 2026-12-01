@@ -127,7 +127,8 @@
                     <div class="row g-2">
 
                         <div class="col-12 md:col-5">
-                            <input type="search" id="search-bar-plants" class="form-control" placeholder="Rechercher plante...">
+                            <input type="search" id="search-bar-plants" class="form-control"
+                                placeholder="Rechercher plante...">
                         </div>
 
                         <div class="col-6 md:col-2">
@@ -206,43 +207,44 @@
             <h1 class="dialog-title" id="exampleDialogLabel">Ajouter une plante</h1>
             <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
         </div>
-        <form class="dialog-body">
-            <label for="ajout-nom" class="form-label">Nom de plante *</label>
-            <input type="text" id="ajout-nom" class="form-control" placeholder="e.g. Rosemary">
-            <label for="ajout-science" class="form-label">Nom scientifique *</label>
-            <input type="text" id="ajout-science" class="form-control" placeholder="e.g. Salvia rosmarinus">
-            <label for="ajout-category" class="form-label">Category *</label>
-            <select id="ajout-category" class="form-control">
-                <option value="aromatique">Aromatique</option>
-                <option value="intérieur">Plante d'intérieur</option>
-                <option value="fruitier">Arbre fruitier</option>
-                <option value="succulente">Succulente</option>
-                <option value="ornementale">Plante ornementale</option>
+        <form class="dialog-body" name="ajouter-plante">
+            <label for="ajoutNom" class="form-label">Nom de plante *</label>
+            <input type="text" name="ajoutNom" class="form-control" placeholder="e.g. Rosemary" required>
+            <label for="ajoutScience" class="form-label">Nom scientifique *</label>
+            <input type="text" name="ajoutScience" class="form-control" required placeholder="e.g. Salvia rosmarinus">
+            <label for="ajoutCategory" class="form-label">Category *</label>
+            <select name="ajoutCategory" class="form-control" required>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Plante ornementale">Plante ornementale</option>
             </select>
-            <label for="ajout-exposition" class="form-label">Exposition *</label>
-            <select id="ajout-exposition" class="form-control">
-                <option value="soleil">Plein soleil</option>
-                <option value="mi-ombre">Mi-ombre</option>
-                <option value="indirecte">Lumière indirecte</option>
-                <option value="ombre">Ombre</option>
+            <label for="ajoutExposition" class="form-label">Exposition *</label>
+            <select name="ajoutExposition" class="form-control" required>
+                <option value="Plein soleil">Plein soleil</option>
+                <option value="Mi-ombre">Mi-ombre</option>
+                <option value="Lumière indirecte">Lumière indirecte</option>
+                <option value="Ombre">Ombre</option>
             </select>
-            <label for="ajout-arrosage" class="form-label">Arrosage *</label>
-            <select id="ajout-arrosage" class="form-control">
-                <option value="faible">Failbe</option>
-                <option value="modéré">Modéré</option>
-                <option value="fréquent">Fréquent</option>
+            <label for="ajoutArrosage" class="form-label">Arrosage *</label>
+            <select name="ajoutArrosage" class="form-control" required>
+                <option value="Failbe">Failbe</option>
+                <option value="Modéré">Modéré</option>
+                <option value="Fréquent">Fréquent</option>
             </select>
-            <label for="quantity" class="form-label">Quantité *</label>
-            <input type="number" name="quantity" id="" class="form-control" placeholder="0" min="0">
-            <label for="price" class="form-label">Prix en DH *</label>
-            <input type="number" name="price" id="" class="form-control" placeholder="0" min="0">
-            <label for="ajout-image" class="form-label">Image URL (optional)</label>
-            <input type="text" id="ajout-image" class="form-control" placeholder="https://example.com/plant.jpg">
+            <label for="ajoutQuantity" class="form-label">Quantité *</label>
+            <input type="number" name="ajoutQuantity" class="form-control" placeholder="0" min="0" required>
+            <label for="ajoutPrix" class="form-label">Prix en DH *</label>
+            <input type="number" name="ajoutPrix" class="form-control" placeholder="0" min="0" required>
+            <label for="ajoutImage" class="form-label">Image URL (optional)</label>
+            <input type="text" name="ajoutImage" class="form-control" placeholder="https://example.com/plant.jpg">
+            <div class="dialog-footer">
+                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Annuler</button>
+                <button type="submit" class="btn-solid theme-success">Ajouter plante</button>
+            </div>
         </form>
-        <div class="dialog-footer">
-            <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
-            <button type="button" class="btn-solid theme-primary">Save changes</button>
-        </div>
+
     </dialog>
 
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
