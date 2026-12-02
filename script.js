@@ -3,13 +3,13 @@ import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
 mainCode()
 
 async function mainCode() {
-    const plants = await fetchData()    
+    const plants = await fetchData()
     afficherLesCartes(plants)
     rechercherPlante(plants)
     filtrerParCategorie(plants)
     sortPlants(plants)
     ajouterNouvellePlante(plants)
-    supprimerEvent(plants)
+    buttonEvents(plants)
 
 }
 
@@ -56,13 +56,17 @@ function afficherLesCartes(plants) {
         let buttons = document.createElement('div')
         buttons.className = 'd-flex gap-2 mt-3'
         let buttonEdit = document.createElement('button')
-        buttonEdit.className = 'btn-outline theme-secondary btn-sm flex-fill'
-        buttonEdit.textContent = '✎ Edit'
+        buttonEdit.className = 'boutonModifier btn-outline theme-secondary btn-sm flex-fill'
+        buttonEdit.setAttribute('data-id', `${plant.id}`)
+        buttonEdit.setAttribute('type', 'button')
+        buttonEdit.setAttribute("data-bs-toggle", 'dialog')
+        buttonEdit.setAttribute("data-bs-target", '#modifyPlantDialog')
+        buttonEdit.textContent = '✎ Modifier'
         let buttonDelete = document.createElement('button')
-        buttonDelete.className = 'delete btn-subtle theme-danger btn-sm'
+        buttonDelete.className = 'boutonSupprimer btn-subtle theme-danger btn-sm'
         buttonDelete.setAttribute('data-id', `${plant.id}`)
         buttonDelete.setAttribute('type', 'button')
-        buttonDelete.textContent = 'Delete'
+        buttonDelete.textContent = 'Supprimer'
         buttons.append(buttonEdit, buttonDelete)
         stats.append(statsUnits, statsPrice)
         title.append(plantName, plantType)
@@ -72,7 +76,7 @@ function afficherLesCartes(plants) {
         plantsContainer.append(carte)
     })
     afficherKPIS(plants)
-    
+
 }
 
 function afficherKPIS(plants) {
@@ -129,7 +133,7 @@ function ajouterNouvellePlante(plants) {
         document.getElementById("newPlantDialog").close()
         afficherLesCartes(plants)
     })
-    
+
 }
 
 function sortPlants(plants) {
@@ -138,7 +142,7 @@ function sortPlants(plants) {
         const selected = event.target.value
         switch (selected) {
             case 'Sans tri':
-                afficherLesCartes(plants.sort((a,b)=> a.id.localeCompare(b.id)))
+                afficherLesCartes(plants.sort((a, b) => a.id.localeCompare(b.id)))
                 break;
             case 'Nom A-Z':
                 afficherLesCartes(plants.sort((a, b) => a.name.localeCompare(b.name)))
@@ -162,12 +166,45 @@ function sortPlants(plants) {
     })
 }
 
-function supprimerEvent(plants){
+function buttonEvents(plants) {
     const plantsContainer = document.getElementById("plants-container")
+    const modifyPlantModalForm = document.forms["modifier-plante"]
     plantsContainer.addEventListener("click", event => {
-        const indexOfPlantToDelete = plants.indexOf(plants.find(ele => ele.id == event.target.dataset.id))
-        plants.splice(indexOfPlantToDelete,1)
-        afficherLesCartes(plants)
+        if (event.target.className.includes("boutonSupprimer")) {
+            const indexOfPlantToDelete = plants.indexOf(plants.find(ele => ele.id == event.target.dataset.id))
+            if (confirm("Confirmer suppression ?")) {
+                plants.splice(indexOfPlantToDelete, 1)
+                afficherLesCartes(plants)
+            }
+        }
+        if (event.target.className.includes("boutonModifier")) {
+            const plantToModify = plants.find(ele => ele.id == event.target.dataset.id)
+            const id = plantToModify.id
+            const name = plantToModify.name
+            const scientificName = plantToModify.scientificName
+            const category = plantToModify.category
+            const exposition = plantToModify.exposition
+            const watering = plantToModify.watering
+            const quantity = plantToModify.quantity
+            const price = plantToModify.price
+            const image = plantToModify.image
+
+            modifyPlantModalForm.modifierNom.value = name
+            modifyPlantModalForm.modifierScience.value = scientificName
+            modifyPlantModalForm.modifierCategory.value = category
+            modifyPlantModalForm.modifierExposition.value = exposition
+            modifyPlantModalForm.modifierArrosage.value = watering
+            modifyPlantModalForm.modifierQuantity.value = quantity
+            modifyPlantModalForm.modifierPrix.value = price
+            // modifyPlantModalForm.modifierImage.value = image.url
+
+            modifyPlantModalForm.addEventListener("submit", event => {
+                event.preventDefault()
+                console.log("test")
+            })
+
+        }
+
     })
 }
 
