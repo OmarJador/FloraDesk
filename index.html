@@ -203,7 +203,8 @@
         </div>
     </div>
 
-    <dialog class="dialog dialog-scrollable" id="newPlantDialog" aria-labelledby="exampleDialogLabel">
+    <!-- Modal-d'ajout -->
+    <dialog class="dialog dialog-scrollable" id="newPlantDialog">
         <div class="dialog-header">
             <h1 class="dialog-title" id="exampleDialogLabel">Ajouter une plante</h1>
             <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
@@ -243,6 +244,52 @@
             <div class="dialog-footer">
                 <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Annuler</button>
                 <button type="submit" class="btn-solid theme-success">Ajouter plante</button>
+            </div>
+        </form>
+
+    </dialog>
+
+    <!-- Modal-de-modification -->
+    <dialog class="dialog dialog-scrollable" id="modifyPlantDialog">
+        <div class="dialog-header">
+            <h1 class="dialog-title">Modifier plante</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+        </div>
+        <form class="dialog-body" name="modifier-plante">
+            <label for="modifierNom" class="form-label">Nom de plante *</label>
+            <input type="text" name="modifierNom" class="form-control" placeholder="e.g. Rosemary" required>
+            <label for="modifierScience" class="form-label">Nom scientifique *</label>
+            <input type="text" name="modifierScience" class="form-control" required placeholder="e.g. Salvia rosmarinus">
+            <label for="modifierCategory" class="form-label">Category *</label>
+            <select name="modifierCategory" class="form-control" required>
+                <option >Aromatique</option>
+                <option >Plante d'intérieur</option>
+                <option >Arbre fruitier</option>
+                <option >Succulente</option>
+                <option >Plante ornementale</option>
+            </select>
+            <label for="modifierExposition" class="form-label">Exposition *</label>
+            <select name="modifierExposition" class="form-control" required>
+                <option >Plein soleil</option>
+                <option >Mi-ombre</option>
+                <option >Lumière indirecte</option>
+                <option >Ombre</option>
+            </select>
+            <label for="modifierArrosage" class="form-label">Arrosage *</label>
+            <select name="modifierArrosage" class="form-control" required>
+                <option >Faible</option>
+                <option >Modéré</option>
+                <option >Fréquent</option>
+            </select>
+            <label for="modifierQuantity" class="form-label">Quantité *</label>
+            <input type="number" name="modifierQuantity" class="form-control" placeholder="0" min="0" required>
+            <label for="modifierPrix" class="form-label">Prix en DH *</label>
+            <input type="number" name="modifierPrix" class="form-control" placeholder="0" min="0" required>
+            <label for="modifierImage" class="form-label">Image URL (optional)</label>
+            <input type="file" accept="image/*" name="modifierImage" class="form-control" placeholder="https://example.com/plant.jpg">
+            <div class="dialog-footer">
+                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Annuler</button>
+                <button type="submit" class="btn-solid theme-success">Modifier plante</button>
             </div>
         </form>
 
