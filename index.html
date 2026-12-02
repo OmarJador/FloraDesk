@@ -143,7 +143,7 @@
                         </div>
 
                         <div class="col-6 md:col-2">
-                            <select class="form-control">
+                            <select id="trier-plantes" class="form-control">
                                 <option>Nom A-Z</option>
                                 <option>Nom Z-A</option>
                                 <option>Prix croissant</option>
@@ -214,24 +214,24 @@
             <input type="text" name="ajoutScience" class="form-control" required placeholder="e.g. Salvia rosmarinus">
             <label for="ajoutCategory" class="form-label">Category *</label>
             <select name="ajoutCategory" class="form-control" required>
-                <option value="Aromatique">Aromatique</option>
-                <option value="Plante d'intérieur">Plante d'intérieur</option>
-                <option value="Arbre fruitier">Arbre fruitier</option>
-                <option value="Succulente">Succulente</option>
-                <option value="Plante ornementale">Plante ornementale</option>
+                <option >Aromatique</option>
+                <option >Plante d'intérieur</option>
+                <option >Arbre fruitier</option>
+                <option >Succulente</option>
+                <option >Plante ornementale</option>
             </select>
             <label for="ajoutExposition" class="form-label">Exposition *</label>
             <select name="ajoutExposition" class="form-control" required>
-                <option value="Plein soleil">Plein soleil</option>
-                <option value="Mi-ombre">Mi-ombre</option>
-                <option value="Lumière indirecte">Lumière indirecte</option>
-                <option value="Ombre">Ombre</option>
+                <option >Plein soleil</option>
+                <option >Mi-ombre</option>
+                <option >Lumière indirecte</option>
+                <option >Ombre</option>
             </select>
             <label for="ajoutArrosage" class="form-label">Arrosage *</label>
             <select name="ajoutArrosage" class="form-control" required>
-                <option value="Failbe">Failbe</option>
-                <option value="Modéré">Modéré</option>
-                <option value="Fréquent">Fréquent</option>
+                <option >Faible</option>
+                <option >Modéré</option>
+                <option >Fréquent</option>
             </select>
             <label for="ajoutQuantity" class="form-label">Quantité *</label>
             <input type="number" name="ajoutQuantity" class="form-control" placeholder="0" min="0" required>
