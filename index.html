@@ -49,7 +49,7 @@
                                 </div>
                                 <div>
                                     <small class="fg-secondary">Références plantes</small>
-                                    <h4 class="mb-0">6</h4>
+                                    <h4 id="total-plants" class="mb-0"></h4>
                                 </div>
                             </div>
                         </div>
@@ -63,7 +63,7 @@
                                 </div>
                                 <div>
                                     <small class="fg-secondary">Unités en stock</small>
-                                    <h4 class="mb-0">156</h4>
+                                    <h4 id="total-stock" class="mb-0"></h4>
                                 </div>
                             </div>
                         </div>
@@ -77,7 +77,7 @@
                                 </div>
                                 <div>
                                     <small class="fg-secondary">Valeur total d'inventaire</small>
-                                    <h4 class="mb-0">11,710 DH</h4>
+                                    <h4 id="total-value" class="mb-0">11,710 DH</h4>
                                 </div>
                             </div>
                         </div>
@@ -119,7 +119,7 @@
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <div>
                             <h5 class="mb-0">Inventaire des plantes</h5>
-                            <small class="fg-secondary">6 plantes</small>
+                            <small id="inventaire-total-plantes" class="fg-secondary">6 plantes</small>
                         </div>
                     </div>
 
@@ -127,16 +127,18 @@
                     <div class="row g-2">
 
                         <div class="col-12 md:col-5">
-                            <input type="search" class="form-control" placeholder="Rechercher plante...">
+                            <input type="search" id="search-bar-plants" class="form-control"
+                                placeholder="Rechercher plante...">
                         </div>
 
                         <div class="col-6 md:col-2">
-                            <select class="form-control">
-                                <option>All categories</option>
+                            <select class="form-control" id="filtre-categorie">
+                                <option>Tous</option>
                                 <option>Plante d'intérieur</option>
                                 <option>Aromatique</option>
                                 <option>Arbre fruitier</option>
                                 <option>Succulente</option>
+                                <option>Plante ornementale</option>
                             </select>
                         </div>
 
@@ -146,11 +148,14 @@
                                 <option>Nom Z-A</option>
                                 <option>Prix croissant</option>
                                 <option>Prix décroissant</option>
+                                <option>Stock croissant</option>
+                                <option>Stock décroissant</option>
                             </select>
                         </div>
 
                         <div class="col-6 md:col-3">
-                            <button class="btn-solid theme-success w-100">
+                            <button type="button" class="btn-solid theme-success w-100" data-bs-toggle="dialog"
+                                data-bs-target="#newPlantDialog">
                                 + Add plant
                             </button>
                         </div>
@@ -176,7 +181,7 @@
 
                                 <small class="fg-secondary">Aloe barbadensis miller</small>
                                 <div class="d-flex justify-content-between mt-2">
-                                    <small>In stock<br><strong>69 units</strong></small>
+                                    <small>En stock<br><strong>69 units</strong></small>
                                     <small class="text-end">Price / unit<br>
                                         <strong class="fg-success">50.00 DH</strong>
                                     </small>
@@ -197,10 +202,55 @@
         </div>
     </div>
 
+    <dialog class="dialog dialog-scrollable" id="newPlantDialog" aria-labelledby="exampleDialogLabel">
+        <div class="dialog-header">
+            <h1 class="dialog-title" id="exampleDialogLabel">Ajouter une plante</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+        </div>
+        <form class="dialog-body" name="ajouter-plante">
+            <label for="ajoutNom" class="form-label">Nom de plante *</label>
+            <input type="text" name="ajoutNom" class="form-control" placeholder="e.g. Rosemary" required>
+            <label for="ajoutScience" class="form-label">Nom scientifique *</label>
+            <input type="text" name="ajoutScience" class="form-control" required placeholder="e.g. Salvia rosmarinus">
+            <label for="ajoutCategory" class="form-label">Category *</label>
+            <select name="ajoutCategory" class="form-control" required>
+                <option value="Aromatique">Aromatique</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+            <label for="ajoutExposition" class="form-label">Exposition *</label>
+            <select name="ajoutExposition" class="form-control" required>
+                <option value="Plein soleil">Plein soleil</option>
+                <option value="Mi-ombre">Mi-ombre</option>
+                <option value="Lumière indirecte">Lumière indirecte</option>
+                <option value="Ombre">Ombre</option>
+            </select>
+            <label for="ajoutArrosage" class="form-label">Arrosage *</label>
+            <select name="ajoutArrosage" class="form-control" required>
+                <option value="Failbe">Failbe</option>
+                <option value="Modéré">Modéré</option>
+                <option value="Fréquent">Fréquent</option>
+            </select>
+            <label for="ajoutQuantity" class="form-label">Quantité *</label>
+            <input type="number" name="ajoutQuantity" class="form-control" placeholder="0" min="0" required>
+            <label for="ajoutPrix" class="form-label">Prix en DH *</label>
+            <input type="number" name="ajoutPrix" class="form-control" placeholder="0" min="0" required>
+            <label for="ajoutImage" class="form-label">Image URL (optional)</label>
+            <input type="text" name="ajoutImage" class="form-control" placeholder="https://example.com/plant.jpg">
+            <div class="dialog-footer">
+                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Annuler</button>
+                <button type="submit" class="btn-solid theme-success">Ajouter plante</button>
+            </div>
+        </form>
+
+    </dialog>
+
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
         crossorigin="anonymous"></script>
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 
 </html>

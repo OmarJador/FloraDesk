@@ -1,1 +1,131 @@
-test
+import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
+
+mainCode()
+
+async function mainCode() {
+    const plants = await fetchData()
+    afficherKPIS(plants)
+    afficherLesCartes(plants)
+    rechercherPlante(plants)
+    filtrerParCategorie(plants)
+    ajouterNouvellePlante(plants)
+
+}
+
+async function fetchData() {
+    const resp = await axios.get("plants.json")
+    const data = resp.data.plants
+    const plants = [...data]
+    return plants
+}
+
+function afficherLesCartes(plants){
+    const plantsContainer = document.getElementById("plants-container")
+    plantsContainer.innerHTML = ``
+
+    plants.forEach(plant => {
+        let carte = document.createElement('div')
+        carte.className = 'col-12 md:col-6 xl:col-4'
+        let box = document.createElement("div")
+        box.className = 'card h-100 shadow-sm'
+        let img = document.createElement('img')
+        img.src = `${plant.image}`
+        img.className = 'card-img-top object-fit-cover'
+        img.height = '150'
+        img.alt = `${plant.name}`
+        let body = document.createElement('div')
+        body.className = 'card-body'
+        let title = document.createElement("div")
+        title.className = 'd-flex justify-content-between'
+        let plantName = document.createElement('h4')
+        plantName.innerText = `${plant.name}`
+        let plantType = document.createElement("span")
+        plantType.className = 'badge badge-subtle theme-success'
+        plantType.innerText = `${plant.category}`
+        let scienceName = document.createElement('small')
+        scienceName.className = 'fg-secondary'
+        scienceName.innerText = `${plant.scientificName}`
+        let stats = document.createElement('div')
+        stats.className = 'd-flex justify-content-between mt-2'
+        let statsUnits = document.createElement('small')
+        statsUnits.innerHTML = `En stock<br><strong>${plant.quantity} unités</strong>`
+        let statsPrice = document.createElement('small')
+        statsPrice.className = 'text-end'
+        statsPrice.innerHTML = `Price / unit<br><strong class="fg-success">${plant.price} DH</strong>`
+        let buttons = document.createElement('div')
+        buttons.className = 'd-flex gap-2 mt-3'
+        let buttonEdit = document.createElement('button')
+        buttonEdit.className = 'btn-outline theme-secondary btn-sm flex-fill'
+        buttonEdit.textContent = '✎ Edit'
+        let buttonDelete = document.createElement('button')
+        buttonDelete.className = 'btn-subtle theme-danger btn-sm'
+        buttonDelete.textContent = 'Delete'
+        buttons.append(buttonEdit,buttonDelete)
+        stats.append(statsUnits,statsPrice)
+        title.append(plantName,plantType)
+        body.append(title,scienceName,stats,buttons)
+        box.append(img,body)
+        carte.append(box)
+        plantsContainer.append(carte)
+    })
+    
+    
+}
+
+function afficherKPIS(plants){
+    const totalPlants = document.getElementById("total-plants")
+    const totalStock = document.getElementById("total-stock")
+    const totalValue = document.getElementById("total-value")
+    const totalPlantsInventory = document.getElementById("inventaire-total-plantes")
+
+    const totalPlantsSet = new Set(plants.map(ele => ele.id))
+    
+
+    totalPlants.innerText = `${totalPlantsSet.size} plantes uniques`
+    totalPlantsInventory.innerText = `${totalPlantsSet.size} plantes`
+    totalStock.innerText = `${plants.reduce((acc,ele)=>acc+ele.quantity,0)} unités`
+    totalValue.innerText = `${plants.reduce((acc,ele)=>acc+(ele.quantity*ele.price),0).toLocaleString()} DH`
+
+}
+
+function rechercherPlante(plants){
+    const searchBarPlants = document.getElementById("search-bar-plants")
+    searchBarPlants.addEventListener("keyup", event => {
+        const plantesRechercher = plants.filter(plant => plant.name.toLowerCase().includes(event.target.value.toLowerCase()))
+        afficherLesCartes(plantesRechercher)
+    })
+}
+
+function filtrerParCategorie(plants){
+    const categorySelect = document.getElementById("filtre-categorie")
+    categorySelect.addEventListener("change", event => {
+        const plantesDeCategorie = plants.filter(plant => plant.category == event.target.value)
+        if(event.target.value == 'Tous'){afficherLesCartes(plants)}else{afficherLesCartes(plantesDeCategorie)}
+    })
+}
+
+function ajouterNouvellePlante(plants){
+    const formNewPlant = document.forms["ajouter-plante"]
+    var acc = 121
+    formNewPlant.addEventListener("submit", event => {
+        event.preventDefault()
+        let id = `plt-${acc}`
+        let name = event.target.ajoutNom.value
+        let scientificName = event.target.ajoutScience.value
+        let category = event.target.ajoutCategory.value
+        let exposition = event.target.ajoutExposition.value
+        let watering = event.target.ajoutArrosage.value
+        let quantity = event.target.ajoutQuantity.value
+        let price = event.target.ajoutPrix.value
+        let image = event.target.ajoutImage.value
+
+        plants.push({id,name,scientificName,category,exposition,watering,quantity,price,image})
+        acc++
+        console.log(acc)
+        console.log(plants)
+    })
+    afficherLesCartes(plants)
+}
+
+
+
