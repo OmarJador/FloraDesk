@@ -144,6 +144,7 @@
 
                         <div class="col-6 md:col-2">
                             <select id="trier-plantes" class="form-control">
+                                <option selected>Sans tri</option>
                                 <option>Nom A-Z</option>
                                 <option>Nom Z-A</option>
                                 <option>Prix croissant</option>
@@ -238,7 +239,7 @@
             <label for="ajoutPrix" class="form-label">Prix en DH *</label>
             <input type="number" name="ajoutPrix" class="form-control" placeholder="0" min="0" required>
             <label for="ajoutImage" class="form-label">Image URL (optional)</label>
-            <input type="text" name="ajoutImage" class="form-control" placeholder="https://example.com/plant.jpg">
+            <input type="file" accept="image/*" name="ajoutImage" class="form-control" placeholder="https://example.com/plant.jpg">
             <div class="dialog-footer">
                 <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Annuler</button>
                 <button type="submit" class="btn-solid theme-success">Ajouter plante</button>
