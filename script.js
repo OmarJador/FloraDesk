@@ -3,13 +3,12 @@ import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
 mainCode()
 
 async function mainCode() {
-    const plants = await fetchData()
-    afficherKPIS(plants)
+    const plants = await fetchData()    
     afficherLesCartes(plants)
     rechercherPlante(plants)
     filtrerParCategorie(plants)
-    ajouterNouvellePlante(plants)
     sortPlants(plants)
+    ajouterNouvellePlante(plants)
 
 }
 
@@ -59,7 +58,9 @@ function afficherLesCartes(plants) {
         buttonEdit.className = 'btn-outline theme-secondary btn-sm flex-fill'
         buttonEdit.textContent = '✎ Edit'
         let buttonDelete = document.createElement('button')
-        buttonDelete.className = 'btn-subtle theme-danger btn-sm'
+        buttonDelete.className = 'delete btn-subtle theme-danger btn-sm'
+        buttonDelete.setAttribute('data-id', `${plant.id}`)
+        buttonDelete.setAttribute('type', 'button')
         buttonDelete.textContent = 'Delete'
         buttons.append(buttonEdit, buttonDelete)
         stats.append(statsUnits, statsPrice)
@@ -69,8 +70,8 @@ function afficherLesCartes(plants) {
         carte.append(box)
         plantsContainer.append(carte)
     })
-
-
+    afficherKPIS(plants)
+    supprimerEvent(plants)
 }
 
 function afficherKPIS(plants) {
@@ -124,36 +125,56 @@ function ajouterNouvellePlante(plants) {
         acc++
         setTimeout(window.alert("Plante ajouter avec succés"))
         event.target.reset()
+        document.getElementById("newPlantDialog").close()
     })
     afficherLesCartes(plants)
 }
 
-function sortPlants(plants){
+function sortPlants(plants) {
     const sortSelect = document.getElementById("trier-plantes")
     sortSelect.addEventListener("change", event => {
         const selected = event.target.value
-        switch(selected){
-            case 'Nom A-Z':
-                afficherLesCartes(plants.toSorted((a,b)=>a.name.localeCompare(b.name)))
+        switch (selected) {
+            case 'Sans tri':
+                afficherLesCartes(plants.sort((a,b)=> a.id.localeCompare(b.id)))
                 break;
-            case 'Nom Z-A': 
-                afficherLesCartes(plants.toSorted((a,b)=>b.name.localeCompare(a.name)))
+            case 'Nom A-Z':
+                afficherLesCartes(plants.sort((a, b) => a.name.localeCompare(b.name)))
+                break;
+            case 'Nom Z-A':
+                afficherLesCartes(plants.sort((a, b) => b.name.localeCompare(a.name)))
                 break;
             case 'Prix croissant':
-                afficherLesCartes(plants.toSorted((a,b)=>a.price-b.price))
+                afficherLesCartes(plants.sort((a, b) => a.price - b.price))
                 break;
             case 'Prix décroissant':
-                afficherLesCartes(plants.toSorted((a,b)=>b.price-a.price))
+                afficherLesCartes(plants.sort((a, b) => b.price - a.price))
                 break;
             case 'Stock croissant':
-                afficherLesCartes(plants.toSorted((a,b)=>a.quantity-b.quantity))
+                afficherLesCartes(plants.sort((a, b) => a.quantity - b.quantity))
                 break;
             case 'Stock décroissant':
-                afficherLesCartes(plants.toSorted((a,b)=>b.quantity-a.quantity))
+                afficherLesCartes(plants.sort((a, b) => b.quantity - a.quantity))
                 break;
         }
     })
 }
+
+function supprimerPlante(plants,button) {
+    const plantToDelete = plants.find(plant => plant.id == button.dataset.id)
+    plants.splice(plants.indexOf(plantToDelete), 1)
+    afficherLesCartes(plants)
+}
+
+function supprimerEvent(plants) {
+    const deleteButtons = document.querySelectorAll(".delete")
+    deleteButtons.forEach(button => {
+        button.addEventListener("click", event => {
+            supprimerPlante(plants,button)
+        })
+    })
+}
+
 
 
 
