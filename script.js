@@ -9,6 +9,7 @@ async function mainCode() {
     filtrerParCategorie(plants)
     sortPlants(plants)
     ajouterNouvellePlante(plants)
+    supprimerEvent(plants)
 
 }
 
@@ -22,7 +23,7 @@ async function fetchData() {
 function afficherLesCartes(plants) {
     const plantsContainer = document.getElementById("plants-container")
     plantsContainer.innerHTML = ``
-
+    // creation et append
     plants.forEach(plant => {
         let carte = document.createElement('div')
         carte.className = 'col-12 md:col-6 xl:col-4'
@@ -71,7 +72,7 @@ function afficherLesCartes(plants) {
         plantsContainer.append(carte)
     })
     afficherKPIS(plants)
-    supprimerEvent(plants)
+    
 }
 
 function afficherKPIS(plants) {
@@ -126,8 +127,9 @@ function ajouterNouvellePlante(plants) {
         setTimeout(window.alert("Plante ajouter avec succés"))
         event.target.reset()
         document.getElementById("newPlantDialog").close()
+        afficherLesCartes(plants)
     })
-    afficherLesCartes(plants)
+    
 }
 
 function sortPlants(plants) {
@@ -160,18 +162,12 @@ function sortPlants(plants) {
     })
 }
 
-function supprimerPlante(plants,button) {
-    const plantToDelete = plants.find(plant => plant.id == button.dataset.id)
-    plants.splice(plants.indexOf(plantToDelete), 1)
-    afficherLesCartes(plants)
-}
-
-function supprimerEvent(plants) {
-    const deleteButtons = document.querySelectorAll(".delete")
-    deleteButtons.forEach(button => {
-        button.addEventListener("click", event => {
-            supprimerPlante(plants,button)
-        })
+function supprimerEvent(plants){
+    const plantsContainer = document.getElementById("plants-container")
+    plantsContainer.addEventListener("click", event => {
+        const indexOfPlantToDelete = plants.indexOf(plants.find(ele => ele.id == event.target.dataset.id))
+        plants.splice(indexOfPlantToDelete,1)
+        afficherLesCartes(plants)
     })
 }
 
