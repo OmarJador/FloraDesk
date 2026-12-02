@@ -9,6 +9,7 @@ async function mainCode() {
     rechercherPlante(plants)
     filtrerParCategorie(plants)
     ajouterNouvellePlante(plants)
+    sortPlants(plants)
 
 }
 
@@ -19,7 +20,7 @@ async function fetchData() {
     return plants
 }
 
-function afficherLesCartes(plants){
+function afficherLesCartes(plants) {
     const plantsContainer = document.getElementById("plants-container")
     plantsContainer.innerHTML = ``
 
@@ -60,35 +61,35 @@ function afficherLesCartes(plants){
         let buttonDelete = document.createElement('button')
         buttonDelete.className = 'btn-subtle theme-danger btn-sm'
         buttonDelete.textContent = 'Delete'
-        buttons.append(buttonEdit,buttonDelete)
-        stats.append(statsUnits,statsPrice)
-        title.append(plantName,plantType)
-        body.append(title,scienceName,stats,buttons)
-        box.append(img,body)
+        buttons.append(buttonEdit, buttonDelete)
+        stats.append(statsUnits, statsPrice)
+        title.append(plantName, plantType)
+        body.append(title, scienceName, stats, buttons)
+        box.append(img, body)
         carte.append(box)
         plantsContainer.append(carte)
     })
-    
-    
+
+
 }
 
-function afficherKPIS(plants){
+function afficherKPIS(plants) {
     const totalPlants = document.getElementById("total-plants")
     const totalStock = document.getElementById("total-stock")
     const totalValue = document.getElementById("total-value")
     const totalPlantsInventory = document.getElementById("inventaire-total-plantes")
 
     const totalPlantsSet = new Set(plants.map(ele => ele.id))
-    
+
 
     totalPlants.innerText = `${totalPlantsSet.size} plantes uniques`
     totalPlantsInventory.innerText = `${totalPlantsSet.size} plantes`
-    totalStock.innerText = `${plants.reduce((acc,ele)=>acc+ele.quantity,0)} unités`
-    totalValue.innerText = `${plants.reduce((acc,ele)=>acc+(ele.quantity*ele.price),0).toLocaleString()} DH`
+    totalStock.innerText = `${plants.reduce((acc, ele) => acc + ele.quantity, 0)} unités`
+    totalValue.innerText = `${plants.reduce((acc, ele) => acc + (ele.quantity * ele.price), 0).toLocaleString()} DH`
 
 }
 
-function rechercherPlante(plants){
+function rechercherPlante(plants) {
     const searchBarPlants = document.getElementById("search-bar-plants")
     searchBarPlants.addEventListener("keyup", event => {
         const plantesRechercher = plants.filter(plant => plant.name.toLowerCase().includes(event.target.value.toLowerCase()))
@@ -96,15 +97,15 @@ function rechercherPlante(plants){
     })
 }
 
-function filtrerParCategorie(plants){
+function filtrerParCategorie(plants) {
     const categorySelect = document.getElementById("filtre-categorie")
     categorySelect.addEventListener("change", event => {
         const plantesDeCategorie = plants.filter(plant => plant.category == event.target.value)
-        if(event.target.value == 'Tous'){afficherLesCartes(plants)}else{afficherLesCartes(plantesDeCategorie)}
+        if (event.target.value == 'Tous') { afficherLesCartes(plants) } else { afficherLesCartes(plantesDeCategorie) }
     })
 }
 
-function ajouterNouvellePlante(plants){
+function ajouterNouvellePlante(plants) {
     const formNewPlant = document.forms["ajouter-plante"]
     var acc = 121
     formNewPlant.addEventListener("submit", event => {
@@ -119,12 +120,39 @@ function ajouterNouvellePlante(plants){
         let price = event.target.ajoutPrix.value
         let image = event.target.ajoutImage.value
 
-        plants.push({id,name,scientificName,category,exposition,watering,quantity,price,image})
+        plants.push({ id, name, scientificName, category, exposition, watering, quantity, price, image })
         acc++
-        console.log(acc)
-        console.log(plants)
+        setTimeout(window.alert("Plante ajouter avec succés"))
+        event.target.reset()
     })
     afficherLesCartes(plants)
+}
+
+function sortPlants(plants){
+    const sortSelect = document.getElementById("trier-plantes")
+    sortSelect.addEventListener("change", event => {
+        const selected = event.target.value
+        switch(selected){
+            case 'Nom A-Z':
+                afficherLesCartes(plants.toSorted((a,b)=>a.name.localeCompare(b.name)))
+                break;
+            case 'Nom Z-A': 
+                afficherLesCartes(plants.toSorted((a,b)=>b.name.localeCompare(a.name)))
+                break;
+            case 'Prix croissant':
+                afficherLesCartes(plants.toSorted((a,b)=>a.price-b.price))
+                break;
+            case 'Prix décroissant':
+                afficherLesCartes(plants.toSorted((a,b)=>b.price-a.price))
+                break;
+            case 'Stock croissant':
+                afficherLesCartes(plants.toSorted((a,b)=>a.quantity-b.quantity))
+                break;
+            case 'Stock décroissant':
+                afficherLesCartes(plants.toSorted((a,b)=>b.quantity-a.quantity))
+                break;
+        }
+    })
 }
 
 
