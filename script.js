@@ -10,6 +10,7 @@ async function mainCode() {
     sortPlants(plants)
     ajouterNouvellePlante(plants)
     buttonEvents(plants)
+    confirmerModification(plants)
 
 }
 
@@ -179,6 +180,7 @@ function buttonEvents(plants) {
         }
         if (event.target.className.includes("boutonModifier")) {
             const plantToModify = plants.find(ele => ele.id == event.target.dataset.id)
+
             const id = plantToModify.id
             const name = plantToModify.name
             const scientificName = plantToModify.scientificName
@@ -187,8 +189,11 @@ function buttonEvents(plants) {
             const watering = plantToModify.watering
             const quantity = plantToModify.quantity
             const price = plantToModify.price
-            const image = plantToModify.image
+            let image = ''
+            if (plantToModify.image) { image = plantToModify.image }
 
+            idBadge.innerText = `id: ${id}`
+            idBadge.dataset.id = id
             modifyPlantModalForm.modifierNom.value = name
             modifyPlantModalForm.modifierScience.value = scientificName
             modifyPlantModalForm.modifierCategory.value = category
@@ -196,18 +201,46 @@ function buttonEvents(plants) {
             modifyPlantModalForm.modifierArrosage.value = watering
             modifyPlantModalForm.modifierQuantity.value = quantity
             modifyPlantModalForm.modifierPrix.value = price
-            // modifyPlantModalForm.modifierImage.value = image.url
+            modifyPlantModalForm.modifierImage.value = image
 
-            modifyPlantModalForm.addEventListener("submit", event => {
-                event.preventDefault()
-                console.log("test")
-            })
+
 
         }
 
     })
 }
 
+function confirmerModification(plants) {
+
+    const modifyForm = document.forms["modifier-plante"]
+    modifyForm.addEventListener("submit", event => {
+        event.preventDefault()
+        if (confirm("Confimer la modification ?")) {
+            const plantToModify = plants.find(ele => ele.id == idBadge.dataset.id)
+            const newPlantModification = {
+                id: plantToModify.id,
+                name: modifyForm.modifierNom.value,
+                scientificName: modifyForm.modifierScience.value,
+                category: modifyForm.modifierCategory.value,
+                exposition: modifyForm.modifierExposition.value,
+                watering: modifyForm.modifierArrosage.value,
+                quantity: modifyForm.modifierQuantity.value,
+                price: modifyForm.modifierPrix.value,
+                image: modifyForm.modifierImage.value
+            }
 
 
+            plants.splice(plants.findIndex(ele => ele.id == plantToModify.id), 1, newPlantModification)
+
+            setTimeout(alert("Plante modifier avec succés"))
+
+            afficherLesCartes(plants)
+
+            modifyPlantDialog.close()
+
+
+        }
+    })
+
+}
 
