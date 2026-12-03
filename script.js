@@ -234,8 +234,6 @@ function confirmerModification(plants) {
 
             plants.splice(plants.findIndex(ele => ele.id == plantToModify.id), 1, newPlantModification)
 
-            console.log(plants)
-
             setTimeout(alert("Plante modifier avec succés"))
 
             afficherLesCartes(plants)
