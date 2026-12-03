@@ -123,10 +123,12 @@ function ajouterNouvellePlante(plants) {
         let category = event.target.ajoutCategory.value
         let exposition = event.target.ajoutExposition.value
         let watering = event.target.ajoutArrosage.value
-        let quantity = event.target.ajoutQuantity.value
-        let price = event.target.ajoutPrix.value
+        let quantity = Number(event.target.ajoutQuantity.value)
+        let price = Number(event.target.ajoutPrix.value)
         let image = event.target.ajoutImage.value
 
+        console.log(typeof quantity);
+        
         plants.push({ id, name, scientificName, category, exposition, watering, quantity, price, image })
         acc++
         setTimeout(window.alert("Plante ajouter avec succés"))
@@ -224,13 +226,15 @@ function confirmerModification(plants) {
                 category: modifyForm.modifierCategory.value,
                 exposition: modifyForm.modifierExposition.value,
                 watering: modifyForm.modifierArrosage.value,
-                quantity: modifyForm.modifierQuantity.value,
-                price: modifyForm.modifierPrix.value,
+                quantity: Number(modifyForm.modifierQuantity.value),
+                price: Number(modifyForm.modifierPrix.value),
                 image: modifyForm.modifierImage.value
             }
 
 
             plants.splice(plants.findIndex(ele => ele.id == plantToModify.id), 1, newPlantModification)
+
+            console.log(plants)
 
             setTimeout(alert("Plante modifier avec succés"))
 
