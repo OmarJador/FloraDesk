@@ -11,13 +11,14 @@ async function mainCode() {
     ajouterNouvellePlante(plants)
     buttonEvents(plants)
     confirmerModification(plants)
+    console.log(plants)
 
 }
 
 async function fetchData() {
-    const resp = await axios.get("plants.json")
-    const data = resp.data.plants
-    const plants = [...data]
+    const rsp = await fetch("plants.json")
+    const data = await rsp.json()
+    const plants = data.plants
     return plants
 }
 
