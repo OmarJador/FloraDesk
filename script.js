@@ -4,11 +4,13 @@ mainCode()
 
 async function mainCode() {
     const plants = await fetchData()
-    afficherKPIS(plants)
     afficherLesCartes(plants)
     rechercherPlante(plants)
     filtrerParCategorie(plants)
+    sortPlants(plants)
     ajouterNouvellePlante(plants)
+    buttonEvents(plants)
+    confirmerModification(plants)
 
 }
 
@@ -19,10 +21,10 @@ async function fetchData() {
     return plants
 }
 
-function afficherLesCartes(plants){
+function afficherLesCartes(plants) {
     const plantsContainer = document.getElementById("plants-container")
     plantsContainer.innerHTML = ``
-
+    // creation et append
     plants.forEach(plant => {
         let carte = document.createElement('div')
         carte.className = 'col-12 md:col-6 xl:col-4'
@@ -55,40 +57,46 @@ function afficherLesCartes(plants){
         let buttons = document.createElement('div')
         buttons.className = 'd-flex gap-2 mt-3'
         let buttonEdit = document.createElement('button')
-        buttonEdit.className = 'btn-outline theme-secondary btn-sm flex-fill'
-        buttonEdit.textContent = '✎ Edit'
+        buttonEdit.className = 'boutonModifier btn-outline theme-secondary btn-sm flex-fill'
+        buttonEdit.setAttribute('data-id', `${plant.id}`)
+        buttonEdit.setAttribute('type', 'button')
+        buttonEdit.setAttribute("data-bs-toggle", 'dialog')
+        buttonEdit.setAttribute("data-bs-target", '#modifyPlantDialog')
+        buttonEdit.textContent = '✎ Modifier'
         let buttonDelete = document.createElement('button')
-        buttonDelete.className = 'btn-subtle theme-danger btn-sm'
-        buttonDelete.textContent = 'Delete'
-        buttons.append(buttonEdit,buttonDelete)
-        stats.append(statsUnits,statsPrice)
-        title.append(plantName,plantType)
-        body.append(title,scienceName,stats,buttons)
-        box.append(img,body)
+        buttonDelete.className = 'boutonSupprimer btn-subtle theme-danger btn-sm'
+        buttonDelete.setAttribute('data-id', `${plant.id}`)
+        buttonDelete.setAttribute('type', 'button')
+        buttonDelete.textContent = 'Supprimer'
+        buttons.append(buttonEdit, buttonDelete)
+        stats.append(statsUnits, statsPrice)
+        title.append(plantName, plantType)
+        body.append(title, scienceName, stats, buttons)
+        box.append(img, body)
         carte.append(box)
         plantsContainer.append(carte)
     })
-    
-    
+    afficherKPIS(plants)
+
 }
 
-function afficherKPIS(plants){
+function afficherKPIS(plants) {
     const totalPlants = document.getElementById("total-plants")
     const totalStock = document.getElementById("total-stock")
     const totalValue = document.getElementById("total-value")
     const totalPlantsInventory = document.getElementById("inventaire-total-plantes")
 
     const totalPlantsSet = new Set(plants.map(ele => ele.id))
-    
+
 
     totalPlants.innerText = `${totalPlantsSet.size} plantes uniques`
     totalPlantsInventory.innerText = `${totalPlantsSet.size} plantes`
-    totalStock.innerText = `${plants.reduce((acc,ele)=>acc+ele.quantity,0)} unités`
-    totalValue.innerText = `${plants.reduce((acc,ele)=>acc+(ele.quantity*ele.price),0).toLocaleString()} DH`
+    totalStock.innerText = `${plants.reduce((acc, ele) => acc + ele.quantity, 0)} unités`
+    totalValue.innerText = `${plants.reduce((acc, ele) => acc + (ele.quantity * ele.price), 0).toLocaleString()} DH`
 
 }
 
-function rechercherPlante(plants){
+function rechercherPlante(plants) {
     const searchBarPlants = document.getElementById("search-bar-plants")
     searchBarPlants.addEventListener("keyup", event => {
         const plantesRechercher = plants.filter(plant => plant.name.toLowerCase().includes(event.target.value.toLowerCase()))
@@ -96,15 +104,15 @@ function rechercherPlante(plants){
     })
 }
 
-function filtrerParCategorie(plants){
+function filtrerParCategorie(plants) {
     const categorySelect = document.getElementById("filtre-categorie")
     categorySelect.addEventListener("change", event => {
         const plantesDeCategorie = plants.filter(plant => plant.category == event.target.value)
-        if(event.target.value == 'Tous'){afficherLesCartes(plants)}else{afficherLesCartes(plantesDeCategorie)}
+        if (event.target.value == 'Tous') { afficherLesCartes(plants) } else { afficherLesCartes(plantesDeCategorie) }
     })
 }
 
-function ajouterNouvellePlante(plants){
+function ajouterNouvellePlante(plants) {
     const formNewPlant = document.forms["ajouter-plante"]
     var acc = 121
     formNewPlant.addEventListener("submit", event => {
@@ -115,17 +123,126 @@ function ajouterNouvellePlante(plants){
         let category = event.target.ajoutCategory.value
         let exposition = event.target.ajoutExposition.value
         let watering = event.target.ajoutArrosage.value
-        let quantity = event.target.ajoutQuantity.value
-        let price = event.target.ajoutPrix.value
+        let quantity = Number(event.target.ajoutQuantity.value)
+        let price = Number(event.target.ajoutPrix.value)
         let image = event.target.ajoutImage.value
 
-        plants.push({id,name,scientificName,category,exposition,watering,quantity,price,image})
+        console.log(typeof quantity);
+        
+        plants.push({ id, name, scientificName, category, exposition, watering, quantity, price, image })
         acc++
-        console.log(acc)
-        console.log(plants)
+        setTimeout(window.alert("Plante ajouter avec succés"))
+        event.target.reset()
+        document.getElementById("newPlantDialog").close()
+        afficherLesCartes(plants)
     })
-    afficherLesCartes(plants)
+
 }
 
+function sortPlants(plants) {
+    const sortSelect = document.getElementById("trier-plantes")
+    sortSelect.addEventListener("change", event => {
+        const selected = event.target.value
+        switch (selected) {
+            case 'Sans tri':
+                afficherLesCartes(plants.sort((a, b) => a.id.localeCompare(b.id)))
+                break;
+            case 'Nom A-Z':
+                afficherLesCartes(plants.sort((a, b) => a.name.localeCompare(b.name)))
+                break;
+            case 'Nom Z-A':
+                afficherLesCartes(plants.sort((a, b) => b.name.localeCompare(a.name)))
+                break;
+            case 'Prix croissant':
+                afficherLesCartes(plants.sort((a, b) => a.price - b.price))
+                break;
+            case 'Prix décroissant':
+                afficherLesCartes(plants.sort((a, b) => b.price - a.price))
+                break;
+            case 'Stock croissant':
+                afficherLesCartes(plants.sort((a, b) => a.quantity - b.quantity))
+                break;
+            case 'Stock décroissant':
+                afficherLesCartes(plants.sort((a, b) => b.quantity - a.quantity))
+                break;
+        }
+    })
+}
 
+function buttonEvents(plants) {
+    const plantsContainer = document.getElementById("plants-container")
+    const modifyPlantModalForm = document.forms["modifier-plante"]
+    plantsContainer.addEventListener("click", event => {
+        if (event.target.className.includes("boutonSupprimer")) {
+            const indexOfPlantToDelete = plants.indexOf(plants.find(ele => ele.id == event.target.dataset.id))
+            if (confirm("Confirmer suppression ?")) {
+                plants.splice(indexOfPlantToDelete, 1)
+                afficherLesCartes(plants)
+            }
+        }
+        if (event.target.className.includes("boutonModifier")) {
+            const plantToModify = plants.find(ele => ele.id == event.target.dataset.id)
+
+            const id = plantToModify.id
+            const name = plantToModify.name
+            const scientificName = plantToModify.scientificName
+            const category = plantToModify.category
+            const exposition = plantToModify.exposition
+            const watering = plantToModify.watering
+            const quantity = plantToModify.quantity
+            const price = plantToModify.price
+            let image = ''
+            if (plantToModify.image) { image = plantToModify.image }
+
+            idBadge.innerText = `id: ${id}`
+            idBadge.dataset.id = id
+            modifyPlantModalForm.modifierNom.value = name
+            modifyPlantModalForm.modifierScience.value = scientificName
+            modifyPlantModalForm.modifierCategory.value = category
+            modifyPlantModalForm.modifierExposition.value = exposition
+            modifyPlantModalForm.modifierArrosage.value = watering
+            modifyPlantModalForm.modifierQuantity.value = quantity
+            modifyPlantModalForm.modifierPrix.value = price
+            modifyPlantModalForm.modifierImage.value = image
+
+
+
+        }
+
+    })
+}
+
+function confirmerModification(plants) {
+
+    const modifyForm = document.forms["modifier-plante"]
+    modifyForm.addEventListener("submit", event => {
+        event.preventDefault()
+        if (confirm("Confimer la modification ?")) {
+            const plantToModify = plants.find(ele => ele.id == idBadge.dataset.id)
+            const newPlantModification = {
+                id: plantToModify.id,
+                name: modifyForm.modifierNom.value,
+                scientificName: modifyForm.modifierScience.value,
+                category: modifyForm.modifierCategory.value,
+                exposition: modifyForm.modifierExposition.value,
+                watering: modifyForm.modifierArrosage.value,
+                quantity: Number(modifyForm.modifierQuantity.value),
+                price: Number(modifyForm.modifierPrix.value),
+                image: modifyForm.modifierImage.value
+            }
+
+
+            plants.splice(plants.findIndex(ele => ele.id == plantToModify.id), 1, newPlantModification)
+
+            setTimeout(alert("Plante modifier avec succés"))
+
+            afficherLesCartes(plants)
+
+            modifyPlantDialog.close()
+
+
+        }
+    })
+
+}
 
