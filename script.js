@@ -1,4 +1,3 @@
-import axios from 'https://cdn.jsdelivr.net/npm/axios@1.3.5/+esm';
 
 mainCode()
 
@@ -11,7 +10,6 @@ async function mainCode() {
     ajouterNouvellePlante(plants)
     buttonEvents(plants)
     confirmerModification(plants)
-    console.log(plants)
 
 }
 
@@ -107,9 +105,11 @@ function afficherKPIS(plants) {
 
 function rechercherPlante(plants) {
     const searchBarPlants = document.getElementById("search-bar-plants")
+    const plantsContainer = document.getElementById("plants-container")
     searchBarPlants.addEventListener("keyup", event => {
-        const plantesRechercher = plants.filter(plant => plant.name.toLowerCase().includes(event.target.value.toLowerCase()))
-        afficherLesCartes(plantesRechercher)
+        const plantesRechercher = plants.filter(plant => plant.name.toLowerCase().includes(event.target.value.toLowerCase()) || plant.scientificName.toLowerCase().includes(event.target.value.toLowerCase()))
+        if (plantesRechercher.length == 0) { plantsContainer.innerHTML = `<h1>Aucune plante trouver !</h1>` } else { afficherLesCartes(plantesRechercher) }
+
     })
 }
 
@@ -246,7 +246,6 @@ function confirmerModification(plants) {
             plants.splice(plants.findIndex(ele => ele.id == plantToModify.id), 1, newPlantModification)
 
             setTimeout(alert("Plante modifier avec succés"))
-
             afficherLesCartes(plants)
 
             modifyPlantDialog.close()
