@@ -11,13 +11,14 @@ async function mainCode() {
     ajouterNouvellePlante(plants)
     buttonEvents(plants)
     confirmerModification(plants)
+    console.log(plants)
 
 }
 
 async function fetchData() {
-    const resp = await axios.get("plants.json")
-    const data = resp.data.plants
-    const plants = [...data]
+    const rsp = await fetch("plants.json")
+    const data = await rsp.json()
+    const plants = data.plants
     return plants
 }
 
@@ -42,7 +43,7 @@ function afficherLesCartes(plants) {
         let plantName = document.createElement('h4')
         plantName.innerText = `${plant.name}`
         let plantType = document.createElement("span")
-        plantType.className = 'badge badge-subtle theme-success'
+        plantType.className = 'badge badge-outline'
         plantType.innerText = `${plant.category}`
         let scienceName = document.createElement('small')
         scienceName.className = 'fg-secondary'
@@ -50,7 +51,7 @@ function afficherLesCartes(plants) {
         let stats = document.createElement('div')
         stats.className = 'd-flex justify-content-between mt-2'
         let statsUnits = document.createElement('small')
-        statsUnits.innerHTML = `En stock<br><strong>${plant.quantity} unités</strong>`
+        statsUnits.innerHTML = `<strong>${plant.quantity} unités</strong>`
         let statsPrice = document.createElement('small')
         statsPrice.className = 'text-end'
         statsPrice.innerHTML = `Price / unit<br><strong class="fg-success">${plant.price} DH</strong>`
@@ -68,9 +69,17 @@ function afficherLesCartes(plants) {
         buttonDelete.setAttribute('data-id', `${plant.id}`)
         buttonDelete.setAttribute('type', 'button')
         buttonDelete.textContent = 'Supprimer'
+        let badgeStock = document.createElement("span")
+        if (plant.quantity <= 5) {
+            badgeStock.className = `badge badge-subtle theme-warning`
+            badgeStock.textContent = `Stock critique`
+        } else {
+            badgeStock.className = `badge badge-subtle theme-success`
+            badgeStock.textContent = `En stock`
+        }
         buttons.append(buttonEdit, buttonDelete)
         stats.append(statsUnits, statsPrice)
-        title.append(plantName, plantType)
+        title.append(plantName, badgeStock, plantType)
         body.append(title, scienceName, stats, buttons)
         box.append(img, body)
         carte.append(box)
@@ -126,10 +135,8 @@ function ajouterNouvellePlante(plants) {
         let quantity = Number(event.target.ajoutQuantity.value)
         let price = Number(event.target.ajoutPrix.value)
         let image = event.target.ajoutImage.value
-
-        console.log(typeof quantity);
-        
-        plants.push({ id, name, scientificName, category, exposition, watering, quantity, price, image })
+        if(image == ''){image = 'image_placeholder.jpg'}
+        plants.unshift({ id, name, scientificName, category, exposition, watering, quantity, price, image })
         acc++
         setTimeout(window.alert("Plante ajouter avec succés"))
         event.target.reset()
@@ -245,4 +252,6 @@ function confirmerModification(plants) {
     })
 
 }
+
+
 

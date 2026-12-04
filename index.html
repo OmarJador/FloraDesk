@@ -91,22 +91,45 @@
                         <div class="row align-items-center g-3">
 
                             <div id="weather-info" class="col-12 md:col-4">
-                                <small class="fw-semibold">MARRAKECH · LIVE WEATHER</small>
+                                <small id="villeNom" class="fw-semibold"></small>
                                 <div class="d-flex align-items-center gap-3 mt-2">
                                     <span class="fs-1"><i class="fa-solid fa-cloud-sun"></i></span>
                                     <div>
-                                        <h3 class="mb-0">24°C</h3>
-                                        <small>Sunny</small>
+                                        <h3 id="villeTempe" class="mb-0">Seléctionner une ville pour afficher la météo</h3>
+                                        <small id="villeStatus"></small>
                                     </div>
                                 </div>
-                                <small>12 km/h wind · No precipitation</small>
+                                <small id="villeVentPreci"></small>
                             </div>
 
                             <!-- search section -->
                             <div id="weather-search" class="col-12 md:col-8">
                                 <div class="bg-body rounded p-3">
-                                    <input class="form-control" placeholder="Rechercher ville..." type="search">
+                                    <select id="ville-meteo" class="form-control">
+                                        <option>Casablanca</option>
+                                        <option>Mdiq</option>
+                                        <option>Rabat</option>
+                                        <option>Tanger</option>
+                                        <option>Fez</option>
+                                        <option>Agadir</option>
+                                        <option>Meknes</option>
+                                        <option>Oujda</option>
+                                        <option>Tetouan</option>
+                                        <option>Safi</option>
+                                        <option>Marrakech</option>
+                                        <option>Kenitra</option>
+                                        <option>Youssoufia</option>
+                                        <option>Beni Mellal</option>
+                                        <option>Laayoune</option>
+                                        <option>Dakhla</option>
+                                        <option>Khouribga</option>
+                                        <option>Nador</option>
+                                        <option>El Jadida</option>
+                                        <option>Echemmaia</option>
+                                    </select>
                                 </div>
+                                <h5 id="messagePrecipitation"></h5>
+                                <h5 id="messageChaleur"></h5>
                             </div>
 
                         </div>
@@ -168,7 +191,7 @@
                 <!-- PLANT CARDS -->
                 <section id="plants-container" class="row g-3 mb-4">
 
-                    <!-- ALOE VERA -->
+                    <!-- ALOE VERA exemple statique -->
                     <div id="plant-card" class="col-12 md:col-6 xl:col-4">
                         <div class="card h-100 shadow-sm">
                             <img src="https://images.unsplash.com/photo-1509423350716-97f9360b4e09?w=600"
@@ -182,7 +205,7 @@
 
                                 <small class="fg-secondary">Aloe barbadensis miller</small>
                                 <div class="d-flex justify-content-between mt-2">
-                                    <small>En stock<br><strong>69 units</strong></small>
+                                    <small><span class="badge badge-subtle theme-primary">En stock</span><br><strong>69 units</strong></small>
                                     <small class="text-end">Price / unit<br>
                                         <strong class="fg-success">50.00 DH</strong>
                                     </small>
@@ -236,9 +259,9 @@
                 <option>Fréquent</option>
             </select>
             <label for="ajoutQuantity" class="form-label">Quantité *</label>
-            <input type="number" name="ajoutQuantity" class="form-control" placeholder="0" min="0" required>
+            <input type="number" name="ajoutQuantity" class="form-control" placeholder="1+" min="1" required>
             <label for="ajoutPrix" class="form-label">Prix en DH *</label>
-            <input type="text" name="ajoutPrix" class="form-control" placeholder="0" min="0">
+            <input type="text" name="ajoutPrix" class="form-control" placeholder="1+" min="1">
             <label for="ajoutImage" class="form-label">Image URL (optional)</label>
             <input type="url" name="ajoutImage" class="form-control" placeholder="https://example.com/plant.jpg">
             <div class="dialog-footer">
@@ -285,9 +308,9 @@
                 <option>Fréquent</option>
             </select>
             <label for="modifierQuantity" class="form-label">Quantité *</label>
-            <input type="number" name="modifierQuantity" class="form-control" placeholder="0" min="0" required>
+            <input type="number" name="modifierQuantity" class="form-control" placeholder="1+" min="1" required>
             <label for="modifierPrix" class="form-label">Prix en DH *</label>
-            <input type="number" step="0.01" name="modifierPrix" class="form-control" placeholder="0" min="0">
+            <input type="number" step="0.01" name="modifierPrix" class="form-control" placeholder="1+" min="1">
             <label for="modifierImage" class="form-label">Image URL (optional)</label>
             <input type="url" name="modifierImage" class="form-control" placeholder="https://example.com/plant.jpg">
             <div class="dialog-footer">
@@ -301,6 +324,7 @@
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
         crossorigin="anonymous"></script>
+    <script type="module" src="meteo.js"></script>
     <script type="module" src="script.js"></script>
 </body>
 
