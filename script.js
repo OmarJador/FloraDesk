@@ -123,6 +123,7 @@ function filtrerParCategorie(plants) {
 
 function ajouterNouvellePlante(plants) {
     const formNewPlant = document.forms["ajouter-plante"]
+    const regexNom = /^.{6,}$/;
     var acc = 121
     formNewPlant.addEventListener("submit", event => {
         event.preventDefault()
@@ -135,13 +136,16 @@ function ajouterNouvellePlante(plants) {
         let quantity = Number(event.target.ajoutQuantity.value)
         let price = Number(event.target.ajoutPrix.value)
         let image = event.target.ajoutImage.value
-        if(image == ''){image = 'image_placeholder.jpg'}
-        plants.unshift({ id, name, scientificName, category, exposition, watering, quantity, price, image })
-        acc++
-        setTimeout(window.alert("Plante ajouter avec succés"))
-        event.target.reset()
-        document.getElementById("newPlantDialog").close()
-        afficherLesCartes(plants)
+        if (image == '') { image = 'image_placeholder.jpg' }
+        if (!regexNom.test(name) || !regexNom.test(scientificName)) { window.alert("Les noms doivent comporter 5+ caractères !!") } else {
+            plants.unshift({ id, name, scientificName, category, exposition, watering, quantity, price, image })
+            acc++
+            setTimeout(window.alert("Plante ajouter avec succés"))
+            event.target.reset()
+            document.getElementById("newPlantDialog").close()
+            afficherLesCartes(plants)
+        }
+
     })
 
 }
