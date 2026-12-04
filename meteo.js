@@ -5,6 +5,7 @@ getCityMeteo()
 
 async function getCityMeteo() {
     const city = document.getElementById("ville-meteo")
+    const weatherSection = document.getElementById("villeTempe")
     city.addEventListener("change", async event => {
         console.log(event.target.value)
         let urlGeo = `https://geocoding-api.open-meteo.com/v1/search?name=${event.target.value}&count=1&language=fr&format=json&countryCode=MA`
@@ -24,14 +25,29 @@ async function getCityMeteo() {
         let wmoData = rspWMO.data
         let wmoStatus = wmoData[wmoCode]
 
+        villeNom.textContent = ''
+        villeTempe.textContent = ''
+        villeStatus.textContent = ''
+        villeVentPreci.textContent = ''
 
-        villeNom.textContent = `${cityName} · Météo en direct aujourd'hui`
-        villeTempe.textContent = `${cityMeteo.temperature_2m}${dataMeteo.current_units.temperature_2m}`
-        villeStatus.textContent = `${wmoStatus}`
-        villeVentPreci.textContent = `${cityMeteo.wind_speed_10m} km/h Vitesse du vent · ${dataMeteo.daily.precipitation_probability_mean[0]} % Precipitation`
-        if(dataMeteo.daily.precipitation_probability_mean[0]>=60){messagePrecipitation.textContent = `Risque de pluie : réduire l'arrosage extérieur`}
-        if(cityMeteo.temperature_2m>=30){messageChaleur.textContent = `Forte chaleur : surveiller l'hydratation`}
+        weatherSection.innerHTML = `
+        <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading…</span>
+        </div>
+        `
+        setTimeout(() => {
+            showWeather(cityName, cityMeteo, dataMeteo, wmoStatus)
+        }, 2000);
 
     })
 
+}
+
+function showWeather(a, b, c, d) {
+    villeNom.textContent = `${a} · Météo en direct aujourd'hui`
+    villeTempe.textContent = `${b.temperature_2m}${c.current_units.temperature_2m}`
+    villeStatus.textContent = `${d}`
+    villeVentPreci.textContent = `${b.wind_speed_10m} km/h Vitesse du vent · ${c.daily.precipitation_probability_mean[0]} % Precipitation`
+    if (c.daily.precipitation_probability_mean[0] >= 60) { messagePrecipitation.textContent = `Risque de pluie : réduire l'arrosage extérieur` }else{messagePrecipitation.textContent = ''}
+    if (b.temperature_2m >= 30) { messageChaleur.textContent = `Forte chaleur : surveiller l'hydratation` }else{messageChaleur.textContent = ''}
 }

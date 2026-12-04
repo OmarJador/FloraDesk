@@ -95,7 +95,8 @@
                                 <div class="d-flex align-items-center gap-3 mt-2">
                                     <span class="fs-1"><i class="fa-solid fa-cloud-sun"></i></span>
                                     <div>
-                                        <h3 id="villeTempe" class="mb-0">Seléctionner une ville pour afficher la météo</h3>
+                                        <h3 id="villeTempe" class="mb-0">Seléctionner une ville pour afficher la météo
+                                        </h3>
                                         <small id="villeStatus"></small>
                                     </div>
                                 </div>
@@ -205,7 +206,8 @@
 
                                 <small class="fg-secondary">Aloe barbadensis miller</small>
                                 <div class="d-flex justify-content-between mt-2">
-                                    <small><span class="badge badge-subtle theme-primary">En stock</span><br><strong>69 units</strong></small>
+                                    <small><span class="badge badge-subtle theme-primary">En stock</span><br><strong>69
+                                            units</strong></small>
                                     <small class="text-end">Price / unit<br>
                                         <strong class="fg-success">50.00 DH</strong>
                                     </small>
@@ -262,7 +264,7 @@
             <input type="number" name="ajoutQuantity" class="form-control" placeholder="1+" min="1" required>
             <label for="ajoutPrix" class="form-label">Prix en DH *</label>
             <input type="text" name="ajoutPrix" class="form-control" placeholder="1+" min="1">
-            <label for="ajoutImage" class="form-label">Image URL (optional)</label>
+            <label for="ajoutImage" class="form-label">Image URL (Optionnel)</label>
             <input type="text" name="ajoutImage" class="form-control" placeholder="https://example.com/plant.jpg">
             <div class="dialog-footer">
                 <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Annuler</button>
@@ -282,12 +284,12 @@
             <span id="idBadge" class="badge badge-outline theme-success"></span>
             <hr style="margin: 3px 0;">
             <label for="modifierNom" class="form-label">Nom de plante *</label>
-            <input type="text" name="modifierNom" class="form-control" placeholder="e.g. Rosemary" required>
+            <input type="text" name="modifierNom" class="form-control" placeholder="e.g. Rosemary" disabled required>
             <label for="modifierScience" class="form-label">Nom scientifique *</label>
-            <input type="text" name="modifierScience" class="form-control" required
+            <input type="text" name="modifierScience" class="form-control" disabled required
                 placeholder="e.g. Salvia rosmarinus">
             <label for="modifierCategory" class="form-label">Category *</label>
-            <select name="modifierCategory" class="form-control" required>
+            <select name="modifierCategory" class="form-control" disabled required>
                 <option>Aromatique</option>
                 <option>Plante d'intérieur</option>
                 <option>Arbre fruitier</option>
@@ -295,14 +297,14 @@
                 <option>Plante ornementale</option>
             </select>
             <label for="modifierExposition" class="form-label">Exposition *</label>
-            <select name="modifierExposition" class="form-control" required>
+            <select name="modifierExposition" class="form-control" required disabled>
                 <option>Plein soleil</option>
                 <option>Mi-ombre</option>
                 <option>Lumière indirecte</option>
                 <option>Ombre</option>
             </select>
             <label for="modifierArrosage" class="form-label">Arrosage *</label>
-            <select name="modifierArrosage" class="form-control" required>
+            <select name="modifierArrosage" class="form-control" required disabled>
                 <option>Faible</option>
                 <option>Modéré</option>
                 <option>Fréquent</option>
@@ -311,7 +313,7 @@
             <input type="number" name="modifierQuantity" class="form-control" placeholder="1+" min="1" required>
             <label for="modifierPrix" class="form-label">Prix en DH *</label>
             <input type="number" step="0.01" name="modifierPrix" class="form-control" placeholder="1+" min="1">
-            <label for="modifierImage" class="form-label">Image URL (optional)</label>
+            <label for="modifierImage" class="form-label">Image URL (Optionnel)</label>
             <input type="text" name="modifierImage" class="form-control" placeholder="https://example.com/plant.jpg">
             <div class="dialog-footer">
                 <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Annuler</button>
