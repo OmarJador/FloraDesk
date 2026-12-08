@@ -3,7 +3,7 @@ mainCode()
 
 async function mainCode() {
     const plants = await fetchData()
-    afficherLesCartes(plants)
+    afficherLesCartes(plants,plants)
     rechercherPlante(plants)
     filtrerParCategorie(plants)
     sortPlants(plants)
@@ -20,7 +20,7 @@ async function fetchData() {
     return plants
 }
 
-function afficherLesCartes(plants) {
+function afficherLesCartes(plants,ph) {
     const plantsContainer = document.getElementById("plants-container")
     plantsContainer.innerHTML = ``
     // creation et append
@@ -83,7 +83,7 @@ function afficherLesCartes(plants) {
         carte.append(box)
         plantsContainer.append(carte)
     })
-    afficherKPIS(plants)
+    afficherKPIS(ph)
 
 }
 
@@ -108,7 +108,7 @@ function rechercherPlante(plants) {
     const plantsContainer = document.getElementById("plants-container")
     searchBarPlants.addEventListener("keyup", event => {
         const plantesRechercher = plants.filter(plant => plant.name.toLowerCase().includes(event.target.value.toLowerCase()) || plant.scientificName.toLowerCase().includes(event.target.value.toLowerCase()))
-        if (plantesRechercher.length == 0) { plantsContainer.innerHTML = `<h1>Aucune plante trouver !</h1>` } else { afficherLesCartes(plantesRechercher) }
+        if (plantesRechercher.length == 0) { plantsContainer.innerHTML = `<h1>Aucune plante trouver !</h1>` } else { afficherLesCartes(plantesRechercher,plants) }
 
     })
 }
@@ -117,7 +117,7 @@ function filtrerParCategorie(plants) {
     const categorySelect = document.getElementById("filtre-categorie")
     categorySelect.addEventListener("change", event => {
         const plantesDeCategorie = plants.filter(plant => plant.category == event.target.value)
-        if (event.target.value == 'Tous') { afficherLesCartes(plants) } else { afficherLesCartes(plantesDeCategorie) }
+        if (event.target.value == 'Tous') { afficherLesCartes(plants,plants) } else { afficherLesCartes(plantesDeCategorie,plants) }
     })
 }
 
@@ -143,7 +143,7 @@ function ajouterNouvellePlante(plants) {
             setTimeout(window.alert("Plante ajouter avec succés"))
             event.target.reset()
             document.getElementById("newPlantDialog").close()
-            afficherLesCartes(plants)
+            afficherLesCartes(plants,plants)
         }
 
     })
@@ -156,25 +156,25 @@ function sortPlants(plants) {
         const selected = event.target.value
         switch (selected) {
             case 'Sans tri':
-                afficherLesCartes(plants.sort((a, b) => a.id.localeCompare(b.id)))
+                afficherLesCartes(plants.sort((a, b) => a.id.localeCompare(b.id)),plants)
                 break;
             case 'Nom A-Z':
-                afficherLesCartes(plants.sort((a, b) => a.name.localeCompare(b.name)))
+                afficherLesCartes(plants.sort((a, b) => a.name.localeCompare(b.name)),plants)
                 break;
             case 'Nom Z-A':
-                afficherLesCartes(plants.sort((a, b) => b.name.localeCompare(a.name)))
+                afficherLesCartes(plants.sort((a, b) => b.name.localeCompare(a.name)),plants)
                 break;
             case 'Prix croissant':
-                afficherLesCartes(plants.sort((a, b) => a.price - b.price))
+                afficherLesCartes(plants.sort((a, b) => a.price - b.price),plants)
                 break;
             case 'Prix décroissant':
-                afficherLesCartes(plants.sort((a, b) => b.price - a.price))
+                afficherLesCartes(plants.sort((a, b) => b.price - a.price),plants)
                 break;
             case 'Stock croissant':
-                afficherLesCartes(plants.sort((a, b) => a.quantity - b.quantity))
+                afficherLesCartes(plants.sort((a, b) => a.quantity - b.quantity),plants)
                 break;
             case 'Stock décroissant':
-                afficherLesCartes(plants.sort((a, b) => b.quantity - a.quantity))
+                afficherLesCartes(plants.sort((a, b) => b.quantity - a.quantity),plants)
                 break;
         }
     })
@@ -188,7 +188,7 @@ function buttonEvents(plants) {
             const indexOfPlantToDelete = plants.indexOf(plants.find(ele => ele.id == event.target.dataset.id))
             if (confirm("Confirmer suppression ?")) {
                 plants.splice(indexOfPlantToDelete, 1)
-                afficherLesCartes(plants)
+                afficherLesCartes(plants,plants)
             }
         }
         if (event.target.className.includes("boutonModifier")) {
@@ -246,7 +246,7 @@ function confirmerModification(plants) {
             plants.splice(plants.findIndex(ele => ele.id == plantToModify.id), 1, newPlantModification)
 
             setTimeout(alert("Plante modifier avec succés"))
-            afficherLesCartes(plants)
+            afficherLesCartes(plants,plants)
 
             modifyPlantDialog.close()
 
